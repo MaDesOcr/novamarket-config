@@ -1,0 +1,11 @@
+server:
+  port: ${SERVER_PORT:8081}   # SERVER_PORT=0 : port aléatoire pour une 2e instance
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/catalogue
+    username: catalogue
+    password: catalogue
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false

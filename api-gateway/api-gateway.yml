@@ -1,0 +1,7 @@
+# Les routes restent dans le JAR du gateway (démo partie 2).
+# La liste d'exposition commune (application.yml) l'emporte sur celle du JAR : on y ajoute l'endpoint gateway.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,gateway

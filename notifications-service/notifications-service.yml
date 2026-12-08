@@ -1,0 +1,11 @@
+server:
+  port: ${SERVER_PORT:8084}   # SERVER_PORT=0 : port aléatoire pour une 2e instance
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5436/notifications
+    username: notifications
+    password: notifications
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false

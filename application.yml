@@ -1,0 +1,24 @@
+# Commun à tous les services (profil par défaut = dev, services lancés sur le poste)
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 30
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.uuid}
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+logging:
+  pattern:
+    correlation: "[${spring.application.name},%X{correlationId:-}] "

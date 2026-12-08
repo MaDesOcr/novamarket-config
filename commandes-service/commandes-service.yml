@@ -1,0 +1,11 @@
+server:
+  port: ${SERVER_PORT:8082}   # SERVER_PORT=0 : port aléatoire pour une 2e instance
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/commandes
+    username: commandes
+    password: commandes
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
