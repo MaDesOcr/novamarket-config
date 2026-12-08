@@ -9,3 +9,51 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+resilience4j:
+  circuitbreaker:
+    instances:
+      catalogue:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 2s
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        ignore-exceptions:
+          - fr.novamarket.commandes.Exceptions$StockInsuffisantException
+      paiement:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        register-health-indicator: true
+        ignore-exceptions:
+          - fr.novamarket.commandes.Exceptions$PaiementRefuseException
+          - io.github.resilience4j.bulkhead.BulkheadFullException      # saturation locale, pas une panne du paiement
+  retry:
+    instances:
+      catalogue:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.ResourceAccessException
+          - java.lang.IllegalStateException      # « No instances available » (Eureka)
+        ignore-exceptions:
+          - fr.novamarket.commandes.Exceptions$StockInsuffisantException
+  bulkhead:
+    instances:
+      paiement:
+        max-concurrent-calls: 20
+        max-wait-duration: 50ms
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState, db, rabbit   # pas prêt tant que la base ou le broker manque

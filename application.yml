@@ -9,11 +9,23 @@ eureka:
     instance-id: ${spring.application.name}:${random.uuid}
     lease-renewal-interval-in-seconds: 30
     lease-expiration-duration-in-seconds: 90
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        retry:
+          enabled: true
+          max-retries: 2                     # 1 essai + 2 réessais = 3 tentatives (Boot 4 : max-retries)
+          initial-interval: 1s
+          multiplier: 2.0
+        default-requeue-rejected: false      # après les retries : rejet -> DLQ
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,refresh
+        include: health,info,refresh,circuitbreakers,circuitbreakerevents,retries
   endpoint:
     health:
       show-details: always
