@@ -4,4 +4,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,refresh,gateway
+        include: health,info,refresh,prometheus,metrics,gateway
+spring:
+  reactor:
+    context-propagation: auto     # WebFlux : le traceId suit la requête jusque dans les logs du gateway

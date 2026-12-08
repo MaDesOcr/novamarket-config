@@ -57,3 +57,6 @@ management:
       group:
         readiness:
           include: readinessState, db, rabbit   # pas prêt tant que la base ou le broker manque
+  observations:
+    enable:
+      tasks.scheduled.execution: false       # le relais outbox s'exécute chaque seconde : pas une trace par exécution
