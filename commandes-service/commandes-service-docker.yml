@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://commandes-db:5432/commandes
+    username: ${DB_USER:commandes}
+    password: ${DB_PASSWORD:commandes}
