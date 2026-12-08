@@ -1,0 +1,20 @@
+# Profil « kubernetes » : identique à docker, les Services k8s portent les mêmes noms
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+spring:
+  rabbitmq:
+    host: rabbitmq
+  data:
+    redis:
+      host: redis
+management:
+  tracing:
+    export:
+      zipkin:
+        endpoint: http://zipkin:9411/api/v2/spans
+logging:
+  structured:
+    format:
+      console: ecs

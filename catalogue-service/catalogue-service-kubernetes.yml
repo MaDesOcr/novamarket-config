@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://catalogue-db:5432/catalogue
+    username: ${DB_USER:catalogue}
+    password: ${DB_PASSWORD:catalogue}

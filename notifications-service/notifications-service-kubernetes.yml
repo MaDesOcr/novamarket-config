@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://notifications-db:5432/notifications
+    username: ${DB_USER:notifications}
+    password: ${DB_PASSWORD:notifications}
