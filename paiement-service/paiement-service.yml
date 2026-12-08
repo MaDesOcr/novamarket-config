@@ -12,7 +12,7 @@ spring:
 paiement:
   plafond: 1000000
   # délai simulé du prestataire, relu à chaud. Démonstrations : ./scene.sh paiement-lent (500 ms, la moitié du timeout de lecture)
-  delai-ms: 0
+  delai-ms: 500
 management:
   endpoint:
     health:
